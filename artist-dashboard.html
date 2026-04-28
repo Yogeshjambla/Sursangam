@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Dashboard - SurSangam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .music-card {
+            transition: all 0.3s ease;
+        }
+        
+        .music-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .upload-area {
+            border: 2px dashed rgba(102, 126, 234, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: rgba(102, 126, 234, 0.8);
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation Header -->
+    <header class="glass fixed top-0 w-full z-40 px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="text-2xl font-bold gradient-text">SurSangam</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-lg">Artist Dashboard</span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="hover-scale">
+                    <i class="fas fa-bell text-xl"></i>
+                </button>
+                <button class="hover-scale">
+                    <i class="fas fa-user-circle text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20 px-6 pb-24">
+        <!-- Artist Header -->
+        <section class="mb-8">
+            <div class="glass rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6">
+                    <div class="w-24 h-24 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-microphone text-3xl"></i>
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <h1 class="text-3xl font-bold gradient-text">Local Artist 1</h1>
+                        <p class="text-gray-400">Independent Music Creator</p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
+                            <span class="glass px-3 py-1 rounded-full text-sm">Pop</span>
+                            <span class="glass px-3 py-1 rounded-full text-sm">Indie</span>
+                            <span class="glass px-3 py-1 rounded-full text-sm">Electronic</span>
+                        </div>
+                    </div>
+                    <button class="gradient-bg px-6 py-3 rounded-full hover-scale">
+                        <i class="fas fa-edit mr-2"></i>Edit Profile
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">Your Performance</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="stat-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <i class="fas fa-play text-2xl text-blue-400"></i>
+                        <span class="text-xs text-green-400">+12%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">15.2k</h3>
+                    <p class="text-sm text-gray-400">Total Streams</p>
+                </div>
+                <div class="stat-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <i class="fas fa-heart text-2xl text-red-400"></i>
+                        <span class="text-xs text-green-400">+8%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">3.8k</h3>
+                    <p class="text-sm text-gray-400">Likes</p>
+                </div>
+                <div class="stat-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <i class="fas fa-users text-2xl text-purple-400"></i>
+                        <span class="text-xs text-green-400">+15%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">2.3k</h3>
+                    <p class="text-sm text-gray-400">Followers</p>
+                </div>
+                <div class="stat-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <i class="fas fa-music text-2xl text-green-400"></i>
+                        <span class="text-xs text-gray-400">0%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">12</h3>
+                    <p class="text-sm text-gray-400">Uploads</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Music Section -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">Upload New Music</h2>
+            <div class="glass rounded-2xl p-6">
+                <div class="upload-area rounded-lg p-8 text-center cursor-pointer" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt text-4xl mb-4 text-purple-400"></i>
+                    <h3 class="text-lg font-semibold mb-2">Drop your music here</h3>
+                    <p class="text-gray-400 mb-4">or click to browse files</p>
+                    <p class="text-sm text-gray-500">Supports MP3, WAV, FLAC (Max 50MB)</p>
+                    <input type="file" id="fileInput" class="hidden" accept="audio/*">
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Song Title</label>
+                        <input type="text" class="w-full glass rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter song title">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Genre</label>
+                        <select class="w-full glass rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>Pop</option>
+                            <option>Rock</option>
+                            <option>Electronic</option>
+                            <option>Folk</option>
+                            <option>Indie</option>
+                            <option>Hip Hop</option>
+                            <option>Classical</option>
+                            <option>Jazz</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Language</label>
+                        <select class="w-full glass rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>English</option>
+                            <option>Hindi</option>
+                            <option>Punjabi</option>
+                            <option>Tamil</option>
+                            <option>Telugu</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Mood</label>
+                        <select class="w-full glass rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>Happy</option>
+                            <option>Sad</option>
+                            <option>Energetic</option>
+                            <option>Calm</option>
+                            <option>Romantic</option>
+                            <option>Party</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <label class="block text-sm font-medium mb-2">Description</label>
+                    <textarea class="w-full glass rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3" placeholder="Tell your listeners about this song..."></textarea>
+                </div>
+                
+                <button class="gradient-bg px-6 py-3 rounded-full mt-6 hover-scale">
+                    <i class="fas fa-upload mr-2"></i>Upload Music
+                </button>
+            </div>
+        </section>
+
+        <!-- Your Music Library -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">Your Music Library</h2>
+            <div class="space-y-4">
+                <div class="music-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center">
+                                <i class="fas fa-music text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Summer Vibes</h3>
+                                <p class="text-sm text-gray-400">Pop • 3:24</p>
+                                <div class="flex items-center space-x-4 mt-1">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-play mr-1"></i>2.3k streams</span>
+                                    <span class="text-xs text-gray-500"><i class="fas fa-heart mr-1"></i>421 likes</span>
+                                    <span class="text-xs text-gray-500"><i class="fas fa-calendar mr-1"></i>2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="music-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center">
+                                <i class="fas fa-music text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Night Drive</h3>
+                                <p class="text-sm text-gray-400">Electronic • 4:15</p>
+                                <div class="flex items-center space-x-4 mt-1">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-play mr-1"></i>1.8k streams</span>
+                                    <span class="text-xs text-gray-500"><i class="fas fa-heart mr-1"></i>312 likes</span>
+                                    <span class="text-xs text-gray-500"><i class="fas fa-calendar mr-1"></i>1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="music-card glass rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center">
+                                <i class="fas fa-music text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Morning Coffee</h3>
+                                <p class="text-sm text-gray-400">Indie • 2:58</p>
+                                <div class="flex items-center space-x-4 mt-1">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-play mr-1"></i>956 streams</span>
+                                    <span class="text-xs text-gray-500"><i class="fas fa-heart mr-1"></i>187 likes</span>
+                                    <span class="text-xs text-gray-500"><i class="fas fa-calendar mr-1"></i>2 weeks ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                            <button class="glass p-2 rounded-lg hover-scale">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Suggestions Panel -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">AI Growth Assistant</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="glass rounded-lg p-4 border-l-4 border-purple-500">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-lightbulb text-purple-400 mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold mb-2">Title Optimization</h3>
+                            <p class="text-sm text-gray-400 mb-2">Your song "Morning Coffee" could perform better with a more engaging title like "Coffee & Dreams" or "Sunrise Brew"</p>
+                            <button class="text-purple-400 text-sm hover:underline">Apply Suggestion →</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-lg p-4 border-l-4 border-blue-500">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-tags text-blue-400 mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold mb-2">Best Tags</h3>
+                            <p class="text-sm text-gray-400 mb-2">Add tags: #chill #lofi #study #morning #coffee to increase discoverability</p>
+                            <button class="text-blue-400 text-sm hover:underline">Add Tags →</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-lg p-4 border-l-4 border-green-500">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-clock text-green-400 mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold mb-2">Best Release Time</h3>
+                            <p class="text-sm text-gray-400 mb-2">Your audience is most active on Fridays at 6 PM. Schedule your next release then!</p>
+                            <button class="text-green-400 text-sm hover:underline">Schedule →</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-lg p-4 border-l-4 border-yellow-500">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-users text-yellow-400 mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold mb-2">Collaboration Opportunity</h3>
+                            <p class="text-sm text-gray-400 mb-2">Artist "Indie Band" has similar audience. Consider collaborating!</p>
+                            <button class="text-yellow-400 text-sm hover:underline">Connect →</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-lg p-4 border-l-4 border-red-500">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-chart-line text-red-400 mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold mb-2">Promotion Tip</h3>
+                            <p class="text-sm text-gray-400 mb-2">Share your music on local college radio stations for 3x more engagement</p>
+                            <button class="text-red-400 text-sm hover:underline">Learn More →</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-lg p-4 border-l-4 border-pink-500">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-music text-pink-400 mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold mb-2">Trending Genre</h3>
+                            <p class="text-sm text-gray-400 mb-2">Lo-fi remixes are trending in your region. Try remixing your popular tracks!</p>
+                            <button class="text-pink-400 text-sm hover:underline">Get Ideas →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Overview -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">Analytics Overview</h2>
+            <div class="glass rounded-2xl p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-semibold mb-4">Streams Over Time</h3>
+                        <div class="h-48 flex items-center justify-center glass rounded-lg">
+                            <div class="text-center">
+                                <i class="fas fa-chart-line text-4xl text-purple-400 mb-2"></i>
+                                <p class="text-gray-400">Analytics chart would be displayed here</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Audience Demographics</h3>
+                        <div class="h-48 flex items-center justify-center glass rounded-lg">
+                            <div class="text-center">
+                                <i class="fas fa-globe text-4xl text-blue-400 mb-2"></i>
+                                <p class="text-gray-400">Demographics chart would be displayed here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold">68%</p>
+                        <p class="text-sm text-gray-400">Male Listeners</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold">32%</p>
+                        <p class="text-sm text-gray-400">Female Listeners</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold">18-24</p>
+                        <p class="text-sm text-gray-400">Primary Age Group</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold">India</p>
+                        <p class="text-sm text-gray-400">Top Country</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // File upload handling
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const uploadArea = document.querySelector('.upload-area');
+                uploadArea.innerHTML = `
+                    <i class="fas fa-check-circle text-4xl mb-4 text-green-400"></i>
+                    <h3 class="text-lg font-semibold mb-2">File Selected</h3>
+                    <p class="text-gray-400">${file.name}</p>
+                    <p class="text-sm text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                `;
+                uploadArea.classList.add('border-green-500');
+            }
+        });
+
+        // Add animations to cards
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.stat-card, .music-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // AI suggestion interactions
+        document.querySelectorAll('.glass.rounded-lg.p-4.border-l-4 button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-24 right-6 glass rounded-lg p-4 z-50 slide-in';
+                notification.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-robot text-purple-400"></i>
+                        <div>
+                            <p class="font-semibold">AI Assistant</p>
+                            <p class="text-sm text-gray-300">Applying suggestion...</p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SurSangam - Community Music Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .wave-animation {
+            animation: wave 2s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+        
+        .music-card {
+            transition: all 0.3s ease;
+        }
+        
+        .music-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                z-index: 50;
+                height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation Header -->
+    <header class="glass fixed top-0 w-full z-40 px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <button id="menuToggle" class="md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-2xl font-bold gradient-text">SurSangam</h1>
+            </div>
+            
+            <div class="flex-1 max-w-xl mx-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search songs, artists, albums..." 
+                           class="w-full glass rounded-full px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="hover-scale">
+                    <i class="fas fa-bell text-xl"></i>
+                </button>
+                <button class="hover-scale">
+                    <i class="fas fa-user-circle text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar fixed left-0 top-0 h-full w-64 glass pt-20 px-6 hidden md:block">
+        <nav class="space-y-4">
+            <a href="#home" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/10 transition">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#discover" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/10 transition">
+                <i class="fas fa-compass"></i>
+                <span>Discover</span>
+            </a>
+            <a href="#radio" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/10 transition">
+                <i class="fas fa-radio"></i>
+                <span>Community Radio</span>
+            </a>
+            <a href="#artist" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/10 transition">
+                <i class="fas fa-microphone"></i>
+                <span>Artist Dashboard</span>
+            </a>
+            <a href="#profile" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/10 transition">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="absolute bottom-6 left-6 right-6">
+            <div class="glass rounded-lg p-4">
+                <h3 class="font-semibold mb-2">AI Assistant</h3>
+                <p class="text-sm text-gray-300">Get personalized music recommendations</p>
+                <button class="mt-2 gradient-bg text-white px-4 py-2 rounded-full text-sm hover-scale">
+                    <i class="fas fa-magic mr-2"></i>Try AI
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="md:ml-64 pt-20 px-6 pb-24">
+        <!-- Hero Section -->
+        <section class="mb-12">
+            <div class="glass rounded-2xl p-8 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Discover Local Music</h2>
+                <p class="text-xl text-gray-300 mb-6">Support independent artists and community radio</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="gradient-bg text-white px-8 py-3 rounded-full hover-scale">
+                        <i class="fas fa-play mr-2"></i>Start Listening
+                    </button>
+                    <button class="glass px-8 py-3 rounded-full hover-scale">
+                        <i class="fas fa-upload mr-2"></i>Upload Music
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Local Artists -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold mb-6">Trending Local Artists</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="music-card glass rounded-lg p-4 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-3 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Local Artist 1</h4>
+                    <p class="text-sm text-gray-400">2.3k followers</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-3 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Indie Band</h4>
+                    <p class="text-sm text-gray-400">1.8k followers</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-3 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold">DJ Remix</h4>
+                    <p class="text-sm text-gray-400">3.1k followers</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-3 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Folk Singer</h4>
+                    <p class="text-sm text-gray-400">956 followers</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-3 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Rock Band</h4>
+                    <p class="text-sm text-gray-400">2.7k followers</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 text-center cursor-pointer">
+                    <div class="w-20 h-20 mx-auto mb-3 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Electronic</h4>
+                    <p class="text-sm text-gray-400">1.2k followers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Releases -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold mb-6">New Releases</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="w-full h-40 gradient-bg rounded-lg mb-4 flex items-center justify-center">
+                        <i class="fas fa-music text-4xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Summer Vibes</h4>
+                    <p class="text-sm text-gray-400">Local Artist 1</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="text-xs text-gray-500">3:24</span>
+                        <div class="flex space-x-2">
+                            <button class="hover-scale"><i class="fas fa-play text-sm"></i></button>
+                            <button class="hover-scale"><i class="fas fa-heart text-sm"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="w-full h-40 gradient-bg rounded-lg mb-4 flex items-center justify-center">
+                        <i class="fas fa-music text-4xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Night Drive</h4>
+                    <p class="text-sm text-gray-400">Indie Band</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="text-xs text-gray-500">4:15</span>
+                        <div class="flex space-x-2">
+                            <button class="hover-scale"><i class="fas fa-play text-sm"></i></button>
+                            <button class="hover-scale"><i class="fas fa-heart text-sm"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="w-full h-40 gradient-bg rounded-lg mb-4 flex items-center justify-center">
+                        <i class="fas fa-music text-4xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Folk Tales</h4>
+                    <p class="text-sm text-gray-400">Folk Singer</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="text-xs text-gray-500">5:02</span>
+                        <div class="flex space-x-2">
+                            <button class="hover-scale"><i class="fas fa-play text-sm"></i></button>
+                            <button class="hover-scale"><i class="fas fa-heart text-sm"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="w-full h-40 gradient-bg rounded-lg mb-4 flex items-center justify-center">
+                        <i class="fas fa-music text-4xl"></i>
+                    </div>
+                    <h4 class="font-semibold">Electric Dreams</h4>
+                    <p class="text-sm text-gray-400">Electronic</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="text-xs text-gray-500">3:48</span>
+                        <div class="flex space-x-2">
+                            <button class="hover-scale"><i class="fas fa-play text-sm"></i></button>
+                            <button class="hover-scale"><i class="fas fa-heart text-sm"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Radio Live -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold mb-6">Community Radio Live</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center pulse">
+                                <i class="fas fa-radio text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">College Radio</h4>
+                                <p class="text-sm text-green-400">● Live</p>
+                            </div>
+                        </div>
+                        <button class="gradient-bg text-white px-4 py-2 rounded-full text-sm hover-scale">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-400">Student-run radio featuring indie artists</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center pulse">
+                                <i class="fas fa-radio text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">City Radio</h4>
+                                <p class="text-sm text-green-400">● Live</p>
+                            </div>
+                        </div>
+                        <button class="gradient-bg text-white px-4 py-2 rounded-full text-sm hover-scale">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-400">Local music and community updates</p>
+                </div>
+                <div class="music-card glass rounded-lg p-4 cursor-pointer">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center pulse">
+                                <i class="fas fa-radio text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Indie Radio</h4>
+                                <p class="text-sm text-green-400">● Live</p>
+                            </div>
+                        </div>
+                        <button class="gradient-bg text-white px-4 py-2 rounded-full text-sm hover-scale">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-400">24/7 independent music streaming</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Recommendations -->
+        <section class="mb-12">
+            <div class="glass rounded-2xl p-6">
+                <h3 class="text-2xl font-bold mb-4">AI Music Assistant</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass rounded-lg p-4">
+                        <i class="fas fa-brain text-2xl text-purple-400 mb-2"></i>
+                        <h4 class="font-semibold mb-2">Mood Detection</h4>
+                        <p class="text-sm text-gray-400">Get music based on your current mood</p>
+                        <button class="mt-2 text-purple-400 text-sm hover:underline">Try Now →</button>
+                    </div>
+                    <div class="glass rounded-lg p-4">
+                        <i class="fas fa-map-marker-alt text-2xl text-blue-400 mb-2"></i>
+                        <h4 class="font-semibold mb-2">Local Trends</h4>
+                        <p class="text-sm text-gray-400">Discover what's trending in your area</p>
+                        <button class="mt-2 text-blue-400 text-sm hover:underline">Explore →</button>
+                    </div>
+                    <div class="glass rounded-lg p-4">
+                        <i class="fas fa-chart-line text-2xl text-green-400 mb-2"></i>
+                        <h4 class="font-semibold mb-2">Growth Tips</h4>
+                        <p class="text-sm text-gray-400">AI suggestions for artists to grow</p>
+                        <button class="mt-2 text-green-400 text-sm hover:underline">Learn More →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Music Player -->
+    <div class="fixed bottom-0 left-0 right-0 glass p-4 z-30">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 gradient-bg rounded-lg flex items-center justify-center">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Now Playing: Summer Vibes</h4>
+                    <p class="text-sm text-gray-400">Local Artist 1</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <button class="hover-scale"><i class="fas fa-step-backward"></i></button>
+                <button class="gradient-bg w-12 h-12 rounded-full flex items-center justify-center hover-scale">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="hover-scale"><i class="fas fa-step-forward"></i></button>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm">1:23</span>
+                    <div class="w-32 h-1 bg-gray-600 rounded-full">
+                        <div class="w-1/3 h-full gradient-bg rounded-full"></div>
+                    </div>
+                    <span class="text-sm">3:24</span>
+                </div>
+                <button class="hover-scale"><i class="fas fa-heart"></i></button>
+                <button class="hover-scale"><i class="fas fa-share"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
